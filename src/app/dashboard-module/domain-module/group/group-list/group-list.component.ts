@@ -18,7 +18,7 @@ import { PermissionService } from 'src/app/services/permission.service';
 import { Permissions } from 'src/app/model/permission';
 import { EnvironmentChangeEvent } from '../../environment-config/environment-config.component';
 import { NgClass } from '@angular/common';
-import { MatButton } from '@angular/material/button';
+import { MatButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatSelect } from '@angular/material/select';
@@ -32,7 +32,9 @@ import { GroupPreviewComponent } from '../group-preview/group-preview.component'
         '../../common/css/list.component.css',
         './group-list.component.css'
     ],
-    imports: [NgClass, MatButton, MatIcon, FormsModule, ReactiveFormsModule, MatFormField, MatLabel, MatSelect, MatOption, GroupPreviewComponent]
+    imports: [NgClass, MatButton, MatIcon, FormsModule, ReactiveFormsModule, MatFormField,
+      MatLabel, MatSelect, MatOption, GroupPreviewComponent, MatMiniFabButton
+    ]
 })
 export class GroupListComponent extends ListComponent implements OnInit, OnDestroy {
   protected fb: FormBuilder;
