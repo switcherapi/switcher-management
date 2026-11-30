@@ -21,6 +21,13 @@ export class FeatureService extends ApiService {
     }
 
     public isEnabled(featureRequest: FeatureRequest): Observable<FeatureResponse> {
+        if (!environment.apiFeatureUrl) {
+            return new Observable<FeatureResponse>(observer => {
+                observer.next({ status: true });
+                observer.complete();
+            });
+        }
+
         return this.http.post<FeatureResponse>(`${environment.apiFeatureUrl}`, featureRequest)
             .pipe(catchError(super.handleError));
     }
