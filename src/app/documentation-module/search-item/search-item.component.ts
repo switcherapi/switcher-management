@@ -20,13 +20,13 @@ export class SearchItemComponent {
   @Input()
   searchDocsResult: SearchDocsResult;
   
-  gotoDocument(file: string) {
+  async gotoDocument(file: string): Promise<void> {
     if (file === 'overview.md') {
-      this.router.navigate(['/documentation/']);
+      await this.router.navigate(['/documentation/']);
       return;
     }
     const route = file.replace('.md', '');
-    this.router.navigate(['/documentation/' + route]);
+    await this.router.navigate(['/documentation/' + route]);
   }
 
   renderSegment(data: string, documentToRender: string) {

@@ -75,12 +75,12 @@ export class ConfigPreviewComponent extends BasicComponent implements OnDestroy 
     this.unsubscribe.complete();
   }
 
-  selectConfig() {
+  async selectConfig(): Promise<void> {
     const domainName = this.domainName();
     const domainId = this.domainId();
     const groupId = this.groupId();
     const config = this.config();
-    this.router.navigate([`/dashboard/domain/${domainName}/${domainId}/groups/${groupId}/switchers/${config.id}`]);
+    await this.router.navigate([`/dashboard/domain/${domainName}/${domainId}/groups/${groupId}/switchers/${config.id}`]);
   }
 
   updateEnvironmentStatus(event: MatSlideToggleChange) {

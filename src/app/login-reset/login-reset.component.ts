@@ -45,7 +45,7 @@ export class LoginResetComponent {
       this.code.set(params['code'] || '');
     
       if (!this.code()) {
-        this.router.navigate(['/']);
+        void this.router.navigate(['/']);
       }
     });
   }
@@ -90,12 +90,15 @@ export class LoginResetComponent {
     this.authService.resetPassword(this.code(), formControls.password.value, this.recaptchaToken())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: success => {
-          if (success) {
-            this.router.navigateByUrl('/dashboard');
-            this.authService.releaseOldSessions.emit(true);
+        next: async success => {
+          try {
+            if (success) {
+              await this.router.navigateByUrl('/dashboard');
+              this.authService.releaseOldSessions.emit(true);
+            }
+          } finally {
+            this.loading.set(false);
           }
-          this.loading.set(false);
         },
         error: error => {
           ConsoleLogger.printError(error);

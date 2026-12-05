@@ -14,7 +14,6 @@ export class AuthGuard {
       return true;
     }
     this.authService.logoff.emit('');
-    this.router.navigate(['/login'], { queryParams: { returnUrl: state.url } });
-    return false;
+    return this.router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
   }
 }

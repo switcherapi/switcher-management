@@ -31,12 +31,15 @@ export class SignupDomainComponent {
     this.error.set('');
     
     this.domainService.acceptDomainTransfer(this.request()).subscribe({
-      next: success => {
-        if (success) {
-          this.router.navigate(['/dashboard']);
-          this.toastService.showSuccess('Domain transfered with success');
+      next: async success => {
+        try {
+          if (success) {
+            await this.router.navigate(['/dashboard']);
+            this.toastService.showSuccess('Domain transfered with success');
+          }
+        } finally {
+          this.loading.set(false);
         }
-        this.loading.set(false);
       },
       error: error => {
         ConsoleLogger.printError(error);

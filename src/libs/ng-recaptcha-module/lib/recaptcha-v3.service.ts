@@ -120,7 +120,7 @@ export class ReCaptchaV3Service {
     };
 
     this.zone.runOutsideAngular(() => {
-      (async () => {
+      void (async () => {
         try {
           const token = await this.grecaptcha.execute(this.siteKey, { action });
           this.zone.run(() => {

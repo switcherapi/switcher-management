@@ -49,7 +49,7 @@ export class SignupComponent {
 
   private checkAuthAndRedirect(): void {
     if (this.authService.isLoggedIn()) {
-      this.router.navigate(['/dashboard']);
+      void this.router.navigate(['/dashboard']);
     }
   }
 
@@ -129,8 +129,8 @@ export class SignupComponent {
       token: this.recaptchaToken() || ''
     }).pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => {
-          this.router.navigate(['/login']);
+        next: async () => {
+          await this.router.navigate(['/login']);
         },
         error: error => {
           ConsoleLogger.printError(error);

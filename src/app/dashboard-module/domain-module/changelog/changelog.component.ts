@@ -407,7 +407,7 @@ export class ChangelogComponent implements OnInit, OnDestroy {
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Change Log Reset';
     modalConfirmation.componentInstance.question = 'Are you sure you want to reset the change log?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         if (this.strategy) {
           this.resetStrategyChangeLog();

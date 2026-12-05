@@ -71,11 +71,11 @@ export class GroupPreviewComponent extends BasicComponent implements OnDestroy {
     this.unsubscribe.complete();
   }
 
-  selectGroup() {
+  async selectGroup(): Promise<void> {
     const domainName = this.domainName();
     const domainId = this.domainId();
     const group = this.group();
-    this.router.navigate([`/dashboard/domain/${domainName}/${domainId}/groups/${group.id}`]);
+    await this.router.navigate([`/dashboard/domain/${domainName}/${domainId}/groups/${group.id}`]);
   }
 
   selectEnvironment(envName: string): void {

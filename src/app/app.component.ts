@@ -37,9 +37,9 @@ export class AppComponent {
       });
   }
 
-  logout(): void {
+  async logout(): Promise<void> {
     this.authService.logout();
-    this.router.navigate(['/']);
+    await this.router.navigate(['/']);
     this.reloadTheme();
   }
 

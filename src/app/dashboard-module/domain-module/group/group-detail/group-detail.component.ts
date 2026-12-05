@@ -126,15 +126,15 @@ export class GroupDetailComponent extends DetailComponent implements OnInit, OnD
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Group removal';
     modalConfirmation.componentInstance.question = 'Are you sure you want to remove this group?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.setBlockUI(true, 'Removing group...');
         this.groupService.deleteGroup(this.group.id)
           .pipe(takeUntil(this.unsubscribe))
           .subscribe({
-            next: () => {
+            next: async () => {
+              await this.router.navigate([this.domainRouteService.getPreviousPath()]);
               this.setBlockUI(false);
-              this.router.navigate([this.domainRouteService.getPreviousPath()]);
               this.toastService.showSuccess('Group removed with success');
             },
             error: error => {

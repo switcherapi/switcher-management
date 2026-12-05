@@ -128,9 +128,9 @@ export class SlackAuthComponent {
     this.slackService.authorizeInstallation(selectedDomain.id, this.teamId())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => {
+        next: async () => {
           this.toastService.showSuccess(`Slack App succesfully installed for ${selectedDomain.name}`);
-          this.router.navigate(['/dashboard']);
+          await this.router.navigate(['/dashboard']);
         },
         error: error => {
           ConsoleLogger.printError(error);
@@ -145,8 +145,8 @@ export class SlackAuthComponent {
     this.slackService.declineInstallation(this.enterpriseId(), this.teamId())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => {
-          this.router.navigate(['/dashboard']);
+        next: async () => {
+          await this.router.navigate(['/dashboard']);
         },
         error: error => {
           ConsoleLogger.printError(error);

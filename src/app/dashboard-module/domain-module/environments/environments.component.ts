@@ -126,7 +126,7 @@ export class EnvironmentsComponent implements OnInit, OnDestroy {
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Environment Removal';
     modalConfirmation.componentInstance.question = `Are you sure you want to remove ${selectedEnvironment.name}?`;
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         const currentEnvironments = this.environments();
 
@@ -154,7 +154,7 @@ export class EnvironmentsComponent implements OnInit, OnDestroy {
     modalConfirmation.componentInstance.title = 'Environment Reset';
     modalConfirmation.componentInstance.question = `Are you sure you want to reset ${selectedEnvironment.name}?
       Strategies are going to be deleted for this environment.`;
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.envService.resetEnvironment(selectedEnvironment.id)
         .pipe(takeUntil(this.unsubscribe))

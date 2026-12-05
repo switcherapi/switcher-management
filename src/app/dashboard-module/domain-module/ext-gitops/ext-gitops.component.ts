@@ -204,7 +204,7 @@ export class ExtGitOpsComponent {
     const modalConfirmation = this.modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = `Unsubscribe account for ${selectedAccount.environment}`;
     modalConfirmation.componentInstance.question = 'Are you sure you want to delete this GitOps account?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.gitOpsService.unsubscribeGitOpsAccount(selectedAccount)
           .pipe(takeUntilDestroyed(this.destroyRef))

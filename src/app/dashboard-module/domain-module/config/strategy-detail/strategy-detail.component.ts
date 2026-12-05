@@ -132,7 +132,7 @@ export class StrategyDetailComponent extends DetailComponent implements OnInit, 
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Strategy removal';
     modalConfirmation.componentInstance.question = 'Are you sure you want to remove this strategy?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.setBlockUI(true, 'Removing strategy...');
         this.strategyService.deleteStrategy(this.strategy.id)
