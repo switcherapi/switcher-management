@@ -17,7 +17,7 @@ export class RouterErrorHandler {
             }
             
             this.authService.cleanLocal();
-            this.router.navigate(['/login']);
+            void this.router.navigate(['/login']);
         }
         
         return error.error ?? 'Something went wrong';

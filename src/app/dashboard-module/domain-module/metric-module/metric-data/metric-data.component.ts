@@ -103,7 +103,7 @@ export class MetricDataComponent implements OnInit, OnDestroy {
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Metric Reset';
     modalConfirmation.componentInstance.question = `Are you sure you want to reset metrics for ${this.switcher}?`;
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.metricService.resetMetricsForSwitcher(this.parent.domainId, this.switcher)
           .pipe(takeUntil(this.unsubscribe))

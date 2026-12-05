@@ -186,7 +186,7 @@ export class ComponentsComponent extends BasicComponent implements OnInit, OnDes
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Component Removal';
     modalConfirmation.componentInstance.question = `Are you sure you want to remove ${selectedEnvironment.name}?`;
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         const currentComponents = this.components();
         const component = currentComponents.find(env => env.id === selectedEnvironment.id);
@@ -253,7 +253,7 @@ export class ComponentsComponent extends BasicComponent implements OnInit, OnDes
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'API Key';
     modalConfirmation.componentInstance.question = 'Are you sure you want to generate a new key for this component?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.setBlockUI(true, 'Generating API Key...');
         this.compService.generateApiKey(selectedComponent.id)

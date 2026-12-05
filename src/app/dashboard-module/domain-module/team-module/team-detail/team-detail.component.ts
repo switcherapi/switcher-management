@@ -150,10 +150,10 @@ export class TeamDetailComponent extends DetailComponent implements OnInit, OnDe
     this.setBlockUI(true, 'Removing team...');
     this.teamService.deleteTeam(currentTeam._id).pipe(takeUntil(this.unsubscribe))
       .subscribe({
-        next: team => {
+        next: async team => {
           if (team) {
+            await this.router.navigate([`/dashboard/domain/${encodeURIComponent(this.domainName)}/${this.domainId}/teams`]);
             this.setBlockUI(false);
-            this.router.navigate([`/dashboard/domain/${encodeURIComponent(this.domainName)}/${this.domainId}/teams`]);
             this.toastService.showSuccess('Team removed with success');
           }
         },

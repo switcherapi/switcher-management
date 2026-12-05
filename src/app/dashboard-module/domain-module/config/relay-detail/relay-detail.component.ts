@@ -168,7 +168,7 @@ export class RelayDetailComponent extends DetailComponent implements OnInit, OnD
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Relay removal';
     modalConfirmation.componentInstance.question = 'Are you sure you want to remove this relay?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.setBlockUI(true, 'Removing relay...');
         this.configService.removeConfigRelay(this.config.id, this.currentEnvironmentInput)

@@ -108,16 +108,16 @@ export class ExtSlackComponent {
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Slack Uninstall';
     modalConfirmation.componentInstance.question = 'Are you sure you want to uninstall Slack?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         const domainId = this.domainId();
         const domainName = this.domainName();
         
         this.slackService.unlinkInstallation(domainId)
           .subscribe({
-            next: data => {
+            next: async data => {
               if (data) {
-                this.router.navigate([`/dashboard/domain/${domainName}/${domainId}`]);
+                await this.router.navigate([`/dashboard/domain/${domainName}/${domainId}`]);
                 this.domainRouteService.updatePath(domainId, domainName, 
                   Types.DOMAIN_TYPE, `/dashboard/domain/${domainName}/${domainId}`, true);
                 this.toastService.showSuccess(data.message);
@@ -136,7 +136,7 @@ export class ExtSlackComponent {
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Reset Ticket History';
     modalConfirmation.componentInstance.question = 'Are you sure you want to delete all tickets?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         const slack = this.slack();
         const domainId = this.domainId();
@@ -172,10 +172,10 @@ export class ExtSlackComponent {
           this.slackSettings.loadSettings(slack);
           this.loadSlackAvailability();
         },
-        error: error => {
+        error: async error => {
           ConsoleLogger.printError(error);
           this.toastService.showError('Unable to display Slack Integrations properties');
-          this.router.navigate([`/dashboard/domain/${domainName}/${domainId}`]);
+          await this.router.navigate([`/dashboard/domain/${domainName}/${domainId}`]);
         },
         complete: () => {
           this.loading.set(false);

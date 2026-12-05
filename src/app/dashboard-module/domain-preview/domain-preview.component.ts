@@ -29,9 +29,9 @@ export class DomainPreviewComponent {
     });
   }
 
-  selectDomain() {
+  async selectDomain(): Promise<void> {
     const domainValue = this.domain();
-    this.router.navigate([`/dashboard/domain/${encodeURIComponent(domainValue.name)}/${domainValue.id}`], 
+    await this.router.navigate([`/dashboard/domain/${encodeURIComponent(domainValue.name)}/${domainValue.id}`], 
       { state: { element: JSON.stringify(domainValue) } });
   }
 

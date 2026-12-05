@@ -204,15 +204,15 @@ export class ConfigDetailComponent extends DetailComponent implements OnInit, On
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Switcher removal';
     modalConfirmation.componentInstance.question = 'Are you sure you want to remove this switcher?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.setBlockUI(true, 'Removing switcher...');
         this.configService.deleteConfig(this.config.id)
           .pipe(takeUntil(this.unsubscribe))
           .subscribe({
-            next: () => {
+            next: async () => {
+              await this.router.navigate([this.domainRouteService.getPreviousPath()]);
               this.setBlockUI(false);
-              this.router.navigate([this.domainRouteService.getPreviousPath()]);
               this.toastService.showSuccess('Switcher removed with success');
             },
             error: error => {

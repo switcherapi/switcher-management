@@ -39,9 +39,9 @@ export class DocumentationComponent implements OnInit, OnDestroy {
     }
   }
 
-  onSearch(query: string): void {
+  async onSearch(query: string): Promise<void> {
     if (query.length >= 3) {
-      this.router.navigate(['/documentation/search', query]);
+      await this.router.navigate(['/documentation/search', query]);
       this.toggleMenu();
     }
   }

@@ -46,7 +46,7 @@ export class LoginComponent {
 
   private checkAuthAndRedirect(): void {
     if (this.authService.isLoggedIn()) {
-      this.navigateAfterLogin();
+      void this.navigateAfterLogin();
     }
   }
 
@@ -180,22 +180,25 @@ export class LoginComponent {
     this.loading.set(false);
   }
 
-  private onSuccess(success: any): void {
-    if (success) {
-      this.navigateAfterLogin();
-      this.authService.releaseOldSessions.emit(true);
+  private async onSuccess(success: any): Promise<void> {
+    try {
+      if (success) {
+        await this.navigateAfterLogin();
+        this.authService.releaseOldSessions.emit(true);
+      }
+    } finally {
+      this.loading.set(false);
     }
-    this.loading.set(false);
   }
 
-  private navigateAfterLogin(): void {
+  private async navigateAfterLogin(): Promise<void> {
     const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
 
     if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//')) {
-      void this.router.navigateByUrl(returnUrl);
+      await this.router.navigateByUrl(returnUrl);
       return;
     }
 
-    void this.router.navigate(['/dashboard']);
+    await this.router.navigate(['/dashboard']);
   }
 }

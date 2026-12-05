@@ -181,50 +181,51 @@ export class DomainComponent extends BasicComponent implements OnInit, OnDestroy
     return 'Groups';
   }
 
-  gotoListChildren() {
+  async gotoListChildren(): Promise<void> {
     if (this.currentPath.type === Types.DOMAIN_TYPE) {
-      this.router.navigate([`${this.currentPath.path}/groups`]);
+      await this.router.navigate([`${this.currentPath.path}/groups`]);
     } else if (this.currentPath.type === Types.GROUP_TYPE) {
-      this.router.navigate([`${this.currentPath.path}/switchers`]);
+      await this.router.navigate([`${this.currentPath.path}/switchers`]);
     } else if (this.currentPath.type === Types.CONFIG_TYPE) {
-      this.router.navigate([`${this.currentPath.path.split('switchers')[0]}/switchers`]);
+      await this.router.navigate([`${this.currentPath.path.split('switchers')[0]}/switchers`]);
     }
   }
 
-  gotoDetails(path?: string) {
+  async gotoDetails(path?: string): Promise<void> {
     if (path) {
-      return this.router.navigate([path]);
+      await this.router.navigate([path]);
+      return;
     }
-    return this.router.navigate([`${this.currentPath.path}`]);
+    await this.router.navigate([`${this.currentPath.path}`]);
   }
 
-  gotoMetrics() {
-    this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/metrics`]);
+  async gotoMetrics(): Promise<void> {
+    await this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/metrics`]);
   }
 
-  gotoChangeLog() {
-    this.router.navigate([`${this.currentPath.path}/change-log`]);
+  async gotoChangeLog(): Promise<void> {
+    await this.router.navigate([`${this.currentPath.path}/change-log`]);
   }
 
-  gotoComponents() {
-    this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/components`]);
+  async gotoComponents(): Promise<void> {
+    await this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/components`]);
   }
 
-  gotoEnvironments() {
-    this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/environments`]);
+  async gotoEnvironments(): Promise<void> {
+    await this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/environments`]);
   }
 
-  gotoTeams() {
-    this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/teams`]);
+  async gotoTeams(): Promise<void> {
+    await this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/teams`]);
   }
 
-  gotoSlackIntegration() {
-    this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/integration/slack`], 
+  async gotoSlackIntegration(): Promise<void> {
+    await this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/integration/slack`], 
       { state: { fetch: false } });
   }
 
-  gotoGitOpsIntegration() {
-    this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/integration/gitops`], 
+  async gotoGitOpsIntegration(): Promise<void> {
+    await this.router.navigate([`/dashboard/domain/${this.domainName}/${this.domainId}/integration/gitops`], 
       { state: { fetch: false } });
   }
 
@@ -325,13 +326,13 @@ export class DomainComponent extends BasicComponent implements OnInit, OnDestroy
     this.configService.getConfigById(item._id, true)
       .pipe(takeUntil(this.unsubscribe))
       .subscribe({
-        next: config => {
+        next: async config => {
           if (config) {
             this.config.set(config);
             this.currentPath.id = config.id;
             this.currentPath.type = Types.CONFIG_TYPE;
             this.currentPath.path = `/dashboard/domain/${this.domainName}/${this.domainId}/groups/${item.parent._id}/switchers/${config.id}`;
-            this.router.navigate([this.currentPath.path], { state: { element: JSON.stringify(this.config()) } });
+            await this.router.navigate([this.currentPath.path], { state: { element: JSON.stringify(this.config()) } });
           }
         },
         error: error => {
@@ -344,13 +345,13 @@ export class DomainComponent extends BasicComponent implements OnInit, OnDestroy
     this.groupService.getGroupById(item._id)
       .pipe(takeUntil(this.unsubscribe))
       .subscribe({
-        next: group => {
+        next: async group => {
           if (group) {
             this.group.set(group);
             this.currentPath.id = group.id;
             this.currentPath.type = Types.GROUP_TYPE;
             this.currentPath.path = `/dashboard/domain/${this.domainName}/${this.domainId}/groups/${group.id}`;
-            this.router.navigate([this.currentPath.path], { state: { element: JSON.stringify(this.group()) } });
+            await this.router.navigate([this.currentPath.path], { state: { element: JSON.stringify(this.group()) } });
           }
         },
         error: error => {

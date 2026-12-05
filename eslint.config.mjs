@@ -10,6 +10,12 @@ export default defineConfig({
       ...angular.configs.tsRecommended,
     ],
     processor: angular.processInlineTemplates,
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
     rules: {
       quotes: ['error', 'single'],
       semi: ['error', 'always'],
@@ -36,6 +42,7 @@ export default defineConfig({
       ],
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': 'off',
+      '@typescript-eslint/no-floating-promises': 'error',
     },
   },
   {

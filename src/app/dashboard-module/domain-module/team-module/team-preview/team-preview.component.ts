@@ -65,10 +65,10 @@ export class TeamPreviewComponent extends BasicComponent implements OnInit, OnDe
     this.unsubscribe.complete();
   }
 
-  selectTeam() {
+  async selectTeam(): Promise<void> {
     const domainId = this.teamListComponent.domainId;
     const domainName = encodeURIComponent(this.teamListComponent.domainName);
-    this.router.navigate([`/dashboard/domain/${domainName}/${domainId}/teams/${this.team._id}`], 
+    await this.router.navigate([`/dashboard/domain/${domainName}/${domainId}/teams/${this.team._id}`], 
       { state: { team: JSON.stringify(this.team), fetch: false } });
   }
 
@@ -76,7 +76,7 @@ export class TeamPreviewComponent extends BasicComponent implements OnInit, OnDe
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Team Removal';
     modalConfirmation.componentInstance.question = `Are you sure you want to remove ${this.team.name}?`;
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.setBlockUI(true, 'Removing team...');
         this.teamService.deleteTeam(this.team._id).pipe(takeUntil(this.unsubscribe))

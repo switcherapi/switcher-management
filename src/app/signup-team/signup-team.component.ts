@@ -59,12 +59,15 @@ export class SignupTeamComponent {
 
     this.teamService.acceptInvitation(this.request()).pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: success => {
-          if (success) {
-            this.router.navigate(['/dashboard']);
-            this.toastService.showSuccess('Joined with success');
+        next: async success => {
+          try {
+            if (success) {
+              await this.router.navigate(['/dashboard']);
+              this.toastService.showSuccess('Joined with success');
+            }
+          } finally {
+            this.loading.set(false);
           }
-          this.loading.set(false);
         },
         error: error => {
           ConsoleLogger.printError(error);

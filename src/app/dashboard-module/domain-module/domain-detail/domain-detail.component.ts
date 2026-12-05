@@ -82,7 +82,7 @@ export class DomainDetailComponent extends DetailComponent implements OnInit, On
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Quit domain';
     modalConfirmation.componentInstance.question = 'Are you sure you want to leave this domain?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.setBlockUI(true, 'Leaving domain...');
         this.adminService.leaveDomain(this.domain.id)
@@ -99,8 +99,8 @@ export class DomainDetailComponent extends DetailComponent implements OnInit, On
               this.toastService.showError('Unable to leave this domain');
               ConsoleLogger.printError(error);
             },
-            complete: () => {
-              this.router.navigate(['/dashboard']);
+            complete: async () => {
+              await this.router.navigate(['/dashboard']);
             }
           });
       }
@@ -131,15 +131,15 @@ export class DomainDetailComponent extends DetailComponent implements OnInit, On
     const modalConfirmation = this._modalService.open(NgbdModalConfirmComponent);
     modalConfirmation.componentInstance.title = 'Domain removal';
     modalConfirmation.componentInstance.question = 'Are you sure you want to remove this domain?';
-    modalConfirmation.result.then((result) => {
+    void modalConfirmation.result.then((result) => {
       if (result) {
         this.setBlockUI(true, 'Removing domain...');
         this.domainService.deleteDomain(this.domain.id)
           .pipe(takeUntil(this.unsubscribe))
           .subscribe({
-            next: () => {
+            next: async () => {
+              await this.router.navigate(['/dashboard']);
               this.setBlockUI(false);
-              this.router.navigate(['/dashboard']);
               this.toastService.showSuccess('Domain removed with success');
             },
             error: error => {
