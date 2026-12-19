@@ -34,7 +34,8 @@ export class OauthConsentComponent {
 
   // Future enhancement: expose client metadata from switcher-api so this screen can render a friendly app name.
   private readonly scopeDescriptions: Record<string, string> = {
-    'config:read': 'Read your feature flag settings'
+    'config:read': 'Read your feature flag settings',
+    'config:write': 'Create and modify your feature flag settings'
   };
 
   readonly request = signal<OAuthConsentQueryParams>({
