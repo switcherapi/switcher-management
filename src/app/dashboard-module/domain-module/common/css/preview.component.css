@@ -5,11 +5,13 @@ mat-icon {
 .header-section {
   font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji;
   grid-area: header !important;
-  width: 400px !important;
+  width: 500px !important;
   padding: 10px;
   font-size: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
-  white-space: normal;
   color: #5298ff;
   display: block !important;
   border-radius: 20px 0 20px 0;
