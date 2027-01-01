@@ -110,11 +110,6 @@ a[data-bs-toggle="collapse"] {
   background: #fff !important;
 }
 
-#searchBox {
-  width: 220px;
-  margin: auto;
-}
-
 #sidebarCollapseBtn {
   display: none;
 }
@@ -171,18 +166,6 @@ a[data-bs-toggle="collapse"] {
   padding-bottom: 20px;
   position: sticky;
   top: 10px;
-}
-
-.form-control {
-  height: auto;
-}
-
-.input-group-append {
-  display: flex;
-}
-
-.input-group-text {
-  border-radius: 0%;
 }
 
 @media only screen and (max-width: 990px) {

@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
@@ -9,8 +9,6 @@ import { MatIcon } from '@angular/material/icon';
     imports: [RouterLink, MatIcon, RouterOutlet]
 })
 export class DocumentationComponent implements OnInit, OnDestroy {
-  private readonly router = inject(Router);
-
   readonly sideBarTopPos = signal<number>(0);
   readonly prevScrollpos = signal<number>(window.scrollY);
 
@@ -36,13 +34,6 @@ export class DocumentationComponent implements OnInit, OnDestroy {
       window.scrollTo(0, 0);
       document.getElementById('sidebar').className = 'active';
       document.getElementById('content').className = 'hide';
-    }
-  }
-
-  async onSearch(query: string): Promise<void> {
-    if (query.length >= 3) {
-      await this.router.navigate(['/documentation/search', query]);
-      this.toggleMenu();
     }
   }
 

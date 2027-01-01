@@ -10,7 +10,6 @@ export const environment_global = {
     timeout: 5000,
     teamInviteLink: 'http://localhost:4200/collab/join',
     domainTransferLink: 'http://localhost:4200/domain/transfer',
-    apiSearchDocsUrl: 'https://docs.switcherapi.com',
     apiFeatureUrl: 'https://switcherapi.com/feature',
     apiUrl: 'https://switcherapi.com/api',
     slackUrl: 'https://slack.switcherapi.com/slack/install'
