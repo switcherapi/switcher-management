@@ -13,20 +13,19 @@ import { LibJavaComponent } from './docs/lib-java.component';
 import { LibJavaScriptComponent } from './docs/lib-javascript.component';
 import { LibPythonComponent } from './docs/lib-python.component';
 import { LibGoComponent } from './docs/lib-go.component';
-import { SearchComponent } from './search/search.component';
 import { ApiComponent } from './docs/api.component';
 import { ShortcutsComponent } from './docs/shortcuts.component';
 import { RelayComponent } from './docs/relay.component';
 import { SlackInstallationDocsComponent } from './docs/slack-installation.component';
 import { SlackFeaturesDocsComponent } from './docs/slack-features.component';
 import { GitOpsDocsComponent } from './docs/gitops.component';
+import { McpServerComponent } from './docs/mcp-server.component';
 
 const routes: Routes = [
 
   { path: '', component: DocumentationComponent,
     children: [
       { path: '', component: HomeComponent },
-      { path: 'search/:query', component: SearchComponent },
       { path: 'setup', component: SetupComponent },
       { path: 'environment', component: EnvironmentComponent },
       { path: 'components', component: ComponentsComponent },
@@ -41,6 +40,7 @@ const routes: Routes = [
       { path: 'shortcuts', component: ShortcutsComponent },
       { path: 'relay', component: RelayComponent },
       { path: 'gitops', component: GitOpsDocsComponent },
+      { path: 'mcpserver', component: McpServerComponent },
       { path: 'slackinstallation', component: SlackInstallationDocsComponent },
       { path: 'slackfeatures', component: SlackFeaturesDocsComponent }
     ]  

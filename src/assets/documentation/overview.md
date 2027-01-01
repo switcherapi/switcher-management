@@ -57,6 +57,7 @@ Sometimes covering 100% of tests does not guarantee a successful deployment, nor
 | [**Switcher Management**](https://github.com/switcherapi/switcher-management) | Portal for managing Switcher API |
 | [**Switcher API Helm Charts**](https://github.com/switcherapi/helm-charts) | Switcher API Helm Charts |
 | [**Switcher GitOps**](https://github.com/switcherapi/switcher-gitops) | GitOps Domain Snapshot Orchestrator for Switcher API |
+| [**Switcher MCP Server**](https://github.com/switcherapi/switcher-mcp-server) | MCP Server exposing Switcher API feature flags to MCP-capable AI assistants |
 | [**Switcher Client - JavaScript SDK**](https://github.com/switcherapi/switcher-client-js) | Switcher Client - JavaScript SDK |
 | [**Switcher Client - Java SDK**](https://github.com/switcherapi/switcher-client-java) | Switcher Client - Java SDK |
 | [**Switcher Client - Deno SDK**](https://github.com/switcherapi/switcher-client-deno) | Switcher Client - Deno Native SDK |

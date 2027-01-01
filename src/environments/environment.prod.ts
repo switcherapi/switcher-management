@@ -26,7 +26,6 @@ export const environment = {
   teamInviteLink: `${getEnv('SM_IP', 'localhost')}/collab/join`,
   domainTransferLink: `${getEnv('SM_IP', 'localhost')}/domain/transfer`,
   apiUrl: getEnv('SWITCHERAPI_URL', 'http://localhost:3000'),
-  apiSearchDocsUrl: environment_global.apiSearchDocsUrl,
   apiFeatureUrl: undefined,
   slackUrl: getEnv('SWITCHERSLACKAPP_URL'),
   docsUrl: 'assets/',
